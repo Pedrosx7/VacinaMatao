@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Início | VacinaMatão</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}"></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-mark"> <span>VacinaMatão</span></a><nav aria-label="Navegação principal"><a href="/" class="ativo">Início</a><a href="/postos" class="">Postos de Saúde</a><a href="/carteira" class="">Minha Carteira</a><a href="/conta" class="">Minha Conta</a></nav></div></header><main class="novo-main home-main">
+  <section class="hero hero-home" aria-labelledby="titulo-principal">
+    <div class="hero-copy">
+      <div class="eyebrow">SAÚDE E TECNOLOGIA EM MATÃO/SP</div>
+      <h1 id="titulo-principal">Sua saúde em dia começa com informação.</h1>
+      <p>Encontre postos de saúde, consulte informações demonstrativas sobre vacinas e acompanhe sua carteira digital em um só lugar.</p>
+      <div class="hero-actions"><a class="botao-link" href="/postos">Encontrar postos de saúde →</a><a class="botao-secundario" href="/carteira">Minha carteira</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-circle"><img src="{{ url_for('static', filename='logo.svg') }}" alt=""></div><span class="art-caption">Informação • Prevenção • Cuidado</span></div>
+  </section>
+  <section class="home-section" aria-labelledby="recursos-titulo"><div class="section-heading"><div><span class="section-kicker">ACESSO RÁPIDO</span><h2 id="recursos-titulo">O que você pode fazer</h2></div></div>
+    <div class="feature-grid">
+      <a class="feature" href="/postos"><div class="feature-icon"><img src="{{ url_for('static', filename='icon-pin.svg') }}" alt=""></div><h3>Postos de Saúde</h3><p>Localize unidades próximas ao seu CEP.</p><span>Buscar postos →</span></a>
+      <a class="feature" href="/postos"><div class="feature-icon"><img src="{{ url_for('static', filename='icon-vacina.svg') }}" alt=""></div><h3>Vacinas</h3><p>Consulte informações demonstrativas por unidade.</p><span>Consultar →</span></a>
+      <a class="feature" href="/carteira"><div class="feature-icon"><img src="{{ url_for('static', filename='icon-carteira.svg') }}" alt=""></div><h3>Carteira Digital</h3><p>Registre doses e acompanhe as datas cadastradas.</p><span>Minha carteira →</span></a>
+      <a class="feature" href="/conta"><div class="feature-icon"><img src="{{ url_for('static', filename='icon-usuario.svg') }}" alt=""></div><h3>Minha Conta</h3><p>Entre ou cadastre-se para salvar seus registros.</p><span>Acessar conta →</span></a>
+    </div>
+  </section>
+  <section class="home-section news-section" aria-labelledby="noticias-titulo">
+    <div class="section-heading"><div><span class="section-kicker">INFORMAÇÃO CONFIÁVEL</span><h2 id="noticias-titulo">Notícias da saúde</h2><p>Publicações de fontes reconhecidas, com acesso à notícia original.</p></div></div>
+    {% if noticias %}
+    <div class="news-grid">{% for noticia in noticias %}
+      <article class="news-card"><div class="news-meta"><span>{{ noticia.fonte }}</span>{% if noticia.data %}<time>{{ noticia.data }}</time>{% endif %}</div><h3>{{ noticia.titulo }}</h3><a href="{{ noticia.link }}" target="_blank" rel="noopener noreferrer">Ler notícia na fonte ↗</a></article>
+    {% endfor %}</div>
+    <p class="news-note">Notícias consultadas por feed público. A atualização depende da disponibilidade do serviço.</p>
+    {% else %}<div class="news-fallback"><p>Não foi possível carregar as notícias agora. Você pode consultar diretamente os portais oficiais abaixo.</p></div>{% endif %}
+    <div class="source-links">{% for nome, link in fontes %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ nome }} ↗</a>{% endfor %}</div>
+  </section>
+  <div class="info-banner">Projeto acadêmico demonstrativo. A disponibilidade de vacinas e os registros pessoais não são dados oficiais do SUS. Consulte os serviços de saúde para orientações.</div>
+</main><footer><p>VacinaMatão • Projeto acadêmico demonstrativo — Matão/SP</p><small>Informações demonstrativas; não substituem orientações oficiais de saúde.</small></footer></body></html>

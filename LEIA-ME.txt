@@ -1,0 +1,12 @@
+VacinaMatão - Atualização visual e notícias
+
+1. Faça backup da pasta do projeto e do vacinas.db.
+2. Copie os arquivos deste pacote para sua pasta atual, substituindo os arquivos de mesmo nome.
+3. NÃO exclua nem substitua o seu vacinas.db: ele não está neste ZIP.
+4. Execute python app.py e acesse http://127.0.0.1:5000.
+5. Confira as quatro páginas, login, CEP, carteira e alertas.
+
+O logotipo SVG substitui o + no menu e é usado como favicon.
+As notícias são buscadas em feed público do Google Notícias, filtrado para Ministério da Saúde, Fiocruz e Agência Brasil. Se a consulta falhar, o site exibe links diretos para as fontes. Não são geradas notícias fictícias.
+A consulta pode demorar até 4 segundos na primeira visita; os resultados são guardados em memória por uma hora.
+Não publique dados reais de saúde neste MVP demonstrativo. Antes de publicação pública, reforce segurança, proteção de dados e configuração da chave secreta.

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Carteira | VacinaMatão</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}"></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-mark"> <span>VacinaMatão</span></a><nav aria-label="Navegação principal"><a href="/" class="">Início</a><a href="/postos" class="">Postos de Saúde</a><a href="/carteira" class="ativo">Minha Carteira</a><a href="/conta" class="">Minha Conta</a></nav></div></header><main class="novo-main"><div class="page-intro"><span class="eyebrow">SEUS REGISTROS</span><h1>Minha carteira digital</h1><p>Organize suas vacinas e acompanhe datas de próximas doses cadastradas.</p></div><div id="aviso-login" class="info-banner" hidden>Para visualizar sua carteira, <a href="/conta">entre na sua conta</a>.</div><div class="busca" hidden="" id="area-carteira">
+<h2>Minha carteira digital</h2>
+<p>Registros informados por você. Não é uma carteira oficial do SUS.</p>
+<form class="form-carteira" id="form-carteira">
+<label for="vacina-nome">Nome da vacina</label>
+<input id="vacina-nome" maxlength="100" name="nome" placeholder="Ex.: Hepatite B" required=""/>
+<label for="vacina-data">Data da aplicação</label>
+<input id="vacina-data" name="data_aplicacao" required="" type="date"/>
+<label for="vacina-proxima">Próxima dose (opcional)</label>
+<input id="vacina-proxima" name="proxima_dose" type="date"/>
+<button type="submit">Salvar vacina</button>
+</form>
+<p aria-live="polite" id="mensagem-carteira" role="status"></p>
+<div aria-label="Resumo da carteira" class="painel-alertas" hidden="" id="painel-alertas">
+<div class="resumo-card"><strong id="total-vacinas">0</strong><span>Registros</span></div>
+<div class="resumo-card"><strong id="total-em-dia">0</strong><span>Datas futuras (+30 dias)</span></div>
+<div class="resumo-card"><strong id="total-proximas">0</strong><span>Próximas (até 30 dias)</span></div>
+<div class="resumo-card"><strong id="total-atrasadas">0</strong><span>Datas ultrapassadas</span></div>
+<div class="resumo-card"><strong id="total-sem-data">0</strong><span>Sem próxima dose</span></div>
+</div>
+<p class="aviso-alertas">Os alertas consideram apenas a data da próxima dose informada por você. Eles não confirmam se sua vacinação está clinicamente em dia. Consulte a unidade de saúde para orientações.</p>
+<h3>Vacinas registradas</h3>
+<div id="lista-carteira"></div>
+</div></main><footer><p>VacinaMatão • Projeto acadêmico demonstrativo — Matão/SP</p><small>Informações demonstrativas; não substituem orientações oficiais de saúde.</small></footer><script src="{{ url_for('static', filename='carteira.js') }}"></script><script>document.addEventListener("DOMContentLoaded", async () => {try {const r=await fetch("/api/usuario");const d=await r.json();const ok=!!d.autenticado;document.getElementById("aviso-login").hidden=ok;document.dispatchEvent(new CustomEvent("vacina:autenticacao",{detail:{conectado:ok}}));}catch(e){document.getElementById("aviso-login").hidden=false;}});</script></body></html>

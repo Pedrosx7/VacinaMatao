@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Conta | VacinaMatão</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}"></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-mark"> <span>VacinaMatão</span></a><nav aria-label="Navegação principal"><a href="/" class="">Início</a><a href="/postos" class="">Postos de Saúde</a><a href="/carteira" class="">Minha Carteira</a><a href="/conta" class="ativo">Minha Conta</a></nav></div></header><main class="novo-main"><div class="page-intro"><span class="eyebrow">ACESSO PESSOAL</span><h1>Minha conta</h1><p>Entre para acessar sua carteira de vacinação demonstrativa.</p></div><div class="busca" id="area-conta">
+<h2>Minha conta</h2>
+<div id="formularios-conta">
+<div class="card">
+<h3>Criar conta</h3>
+<form id="form-cadastro">
+<input autocomplete="name" id="cadastro-nome" placeholder="Nome completo" required="" type="text"/>
+<input autocomplete="email" id="cadastro-email" placeholder="E-mail" required="" type="email"/>
+<input autocomplete="new-password" id="cadastro-senha" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required="" type="password"/>
+<button type="submit">Cadastrar</button>
+</form>
+</div>
+<div class="card">
+<h3>Entrar</h3>
+<form id="form-login">
+<input autocomplete="email" id="login-email" placeholder="E-mail" required="" type="email"/>
+<input autocomplete="current-password" id="login-senha" placeholder="Senha" required="" type="password"/>
+<button type="submit">Entrar</button>
+</form>
+</div>
+</div>
+<div hidden="" id="usuario-logado">
+<h3 id="mensagem-usuario"></h3>
+<p>Sua conta está conectada.</p>
+<button id="botao-sair" type="button">
+                Sair da conta
+            </button>
+</div>
+<p aria-live="polite" id="mensagem-conta"></p>
+<small>
+            Projeto demonstrativo. Não utilize dados reais
+            de vacinação nesta fase.
+        </small>
+</div></main><footer><p>VacinaMatão • Projeto acadêmico demonstrativo — Matão/SP</p><small>Informações demonstrativas; não substituem orientações oficiais de saúde.</small></footer><script src="{{ url_for('static', filename='conta.js') }}"></script></body></html>

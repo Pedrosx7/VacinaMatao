@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Postos de Saúde | VacinaMatão</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}"></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-mark"> <span>VacinaMatão</span></a><nav aria-label="Navegação principal"><a href="/" class="">Início</a><a href="/postos" class="ativo">Postos de Saúde</a><a href="/carteira" class="">Minha Carteira</a><a href="/conta" class="">Minha Conta</a></nav></div></header><main class="novo-main"><div class="page-intro"><span class="eyebrow">LOCALIZAÇÃO</span><h1>Encontre um posto de saúde</h1><p>Informe um CEP de Matão-SP para localizar unidades próximas. As distâncias são aproximadas.</p></div><div class="busca" id="buscar-postos">
+<h2>Encontre um posto de vacinação</h2>
+<p>Digite seu CEP de Matão-SP.</p>
+<form id="form-busca">
+<input id="cep" maxlength="9" name="cep" placeholder="Digite seu CEP" required="" type="text"/>
+<button id="botao-busca" type="submit">
+                Buscar postos
+            </button>
+</form>
+<div aria-live="polite" id="resultado-busca"></div>
+</div></main><footer><p>VacinaMatão • Projeto acadêmico demonstrativo — Matão/SP</p><small>Informações demonstrativas; não substituem orientações oficiais de saúde.</small></footer><script src="{{ url_for('static', filename='script.js') }}"></script></body></html>
